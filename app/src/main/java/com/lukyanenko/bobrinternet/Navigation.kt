@@ -9,7 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 
 @Composable
-fun Navigation(navController: NavHostController, padding: PaddingValues) {
+fun Navigation(navController: NavHostController, padding: PaddingValues, viewModel: MainViewModel) {
     NavHost(
         navController = navController,
         startDestination = Screens.ConnectionsScreen.route,
@@ -17,11 +17,27 @@ fun Navigation(navController: NavHostController, padding: PaddingValues) {
     ) {
 
         composable(route = Screens.ConnectionsScreen.route) {
-            ConnectionsScreen()
+            ConnectionsScreen(viewModel)
         }
 
         composable(route = Screens.AddConnectionScreen.route) {
-            AddConnectionScreenScreen()
+            AddConnectionScreenScreen(navController, viewModel)
+        }
+
+        composable(
+            route = "connection_details/{planId}"
+        ) { backStackEntry ->
+
+            val planId = backStackEntry.arguments?.getString("planId")?.toIntOrNull()
+            val plan = viewModel.getPlanById(planId ?: -1)
+
+            if (plan != null) {
+                ConnectionDetailsScreen(
+                    navController = navController,
+                    viewModel = viewModel,
+                    plan = plan
+                )
+            }
         }
 
         composable(route = Screens.SettingsScreen.route) {
