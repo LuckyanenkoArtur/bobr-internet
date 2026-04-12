@@ -41,7 +41,7 @@ fun Navigation(navController: NavHostController, padding: PaddingValues, viewMod
         }
 
         composable(route = Screens.SettingsScreen.route) {
-            SettingsScreen()
+            SettingsScreen(viewModel)
         }
     }
 }

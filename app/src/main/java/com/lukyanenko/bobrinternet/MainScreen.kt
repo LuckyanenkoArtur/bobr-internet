@@ -36,6 +36,9 @@ fun MainScreen() {
     val viewModel: MainViewModel = viewModel()
 
     Scaffold(
+        containerColor = viewModel.backgroundColor.value,
+        contentColor = viewModel.textColor.value,
+
         topBar = {
             Logo(
                 text = "Bobr Internet",
